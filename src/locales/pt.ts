@@ -230,6 +230,7 @@ export default {
       title: "Central jurídica",
     },
     otherDocuments: "Outros documentos",
+    references: "Referências oficiais",
     updated: "Última atualização: {date}",
   },
 } as const;

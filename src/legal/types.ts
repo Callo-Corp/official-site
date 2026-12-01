@@ -6,9 +6,15 @@ export const legalDocuments = ["terms", "privacy"] as const;
 
 export type LegalDocument = (typeof legalDocuments)[number];
 
+export interface LegalReference {
+  label: string;
+  href: string;
+}
+
 export interface LegalSection {
   heading: string;
   paragraphs: string[];
+  references?: LegalReference[];
 }
 
 export interface LegalDocumentContent {

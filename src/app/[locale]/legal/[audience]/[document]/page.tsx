@@ -1,4 +1,4 @@
-import { LuChevronLeft } from "react-icons/lu";
+import { LuArrowUpRight, LuChevronLeft } from "react-icons/lu";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -163,6 +163,28 @@ export default async function LegalDocumentPage({
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
+              {section.references && (
+                <div className="mt-5 rounded-2xl border border-line bg-surface p-5">
+                  <h3 className="text-xs font-semibold tracking-widest text-muted uppercase">
+                    {t("references")}
+                  </h3>
+                  <ul className="mt-3 flex flex-col gap-2">
+                    {section.references.map((reference) => (
+                      <li key={reference.href}>
+                        <Link
+                          href={reference.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+                        >
+                          {reference.label}
+                          <LuArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
           ))}
 

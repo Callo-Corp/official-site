@@ -122,6 +122,16 @@ export default {
             "Um repasse pode ser atrasado ou retido enquanto a verificação de identidade estiver pendente, enquanto houver saldo devedor a descontar, ou em caso de reembolsos, contestações ou suspeita de fraude relacionados à corrida.",
             "A tela de ganhos mostra a situação de cada valor: pendente, pago, transferido ou reembolsado. A Callo não se responsabiliza por atrasos causados pela Stripe, por bancos ou por dados bancários incorretos informados por você.",
           ],
+          references: [
+            {
+              label: "Stripe: prazos de repasse",
+              href: "https://docs.stripe.com/payouts?locale=pt-BR",
+            },
+            {
+              label: "Contrato de Conta Conectada da Stripe",
+              href: "https://stripe.com/br/legal/connect-account",
+            },
+          ],
         },
         {
           heading: "Tributos",
@@ -159,6 +169,16 @@ export default {
             "Da sua conta Stripe para o seu banco, o saldo é pago conforme o calendário de repasses da Stripe para a sua conta. Os valores podem levar alguns dias para ficar disponíveis, dependendo da forma de pagamento, e o banco costuma creditar o repasse de 1 a 2 dias úteis após o envio. Fins de semana e feriados bancários podem aumentar esse prazo.",
             "Um repasse pode ser atrasado ou retido enquanto a verificação de identidade estiver pendente, ou em caso de reembolsos, contestações ou suspeita de fraude. A Callo não se responsabiliza por atrasos causados pela Stripe, por bancos ou por dados bancários incorretos informados por você.",
           ],
+          references: [
+            {
+              label: "Stripe: prazos de repasse",
+              href: "https://docs.stripe.com/payouts?locale=pt-BR",
+            },
+            {
+              label: "Contrato de Conta Conectada da Stripe",
+              href: "https://stripe.com/br/legal/connect-account",
+            },
+          ],
         },
       ],
       servicer: [
@@ -189,6 +209,16 @@ export default {
             "Depois que o serviço é concluído e o pagamento do cliente é confirmado, sua parte é transferida automaticamente para sua conta Stripe, normalmente em poucos minutos.",
             "Da sua conta Stripe para o seu banco, o saldo é pago conforme o calendário de repasses da Stripe para a sua conta. Os valores podem levar alguns dias para ficar disponíveis, dependendo da forma de pagamento, e o banco costuma creditar o repasse de 1 a 2 dias úteis após o envio. Fins de semana e feriados bancários podem aumentar esse prazo.",
             "Um repasse pode ser atrasado ou retido enquanto a verificação de identidade estiver pendente, ou em caso de reembolsos, contestações ou suspeita de fraude. A Callo não se responsabiliza por atrasos causados pela Stripe, por bancos ou por dados bancários incorretos informados por você.",
+          ],
+          references: [
+            {
+              label: "Stripe: prazos de repasse",
+              href: "https://docs.stripe.com/payouts?locale=pt-BR",
+            },
+            {
+              label: "Contrato de Conta Conectada da Stripe",
+              href: "https://stripe.com/br/legal/connect-account",
+            },
           ],
         },
       ],
@@ -280,6 +310,12 @@ export default {
             "Pedidos: histórico de corridas, pedidos e serviços, preços e avaliações feitas e recebidas.",
             "Pagamentos: dados de cartão e Pix são coletados e armazenados pela Stripe. A Callo recebe apenas o necessário, como bandeira, últimos dígitos e status do pagamento, além de valores pendentes.",
           ],
+          references: [
+            {
+              label: "Política de Privacidade da Stripe",
+              href: "https://stripe.com/br/privacy",
+            },
+          ],
         },
       ],
       driver: [
@@ -291,6 +327,12 @@ export default {
             "Repasses: dados de identidade e bancários para repasses são coletados diretamente pela Stripe Connect. A Callo recebe o status da verificação e as informações dos repasses.",
             "Atividade: corridas, ofertas aceitas e recusadas, ganhos, saldos devidos de corridas em dinheiro, avaliações e relatos.",
           ],
+          references: [
+            {
+              label: "Política de Privacidade da Stripe",
+              href: "https://stripe.com/br/privacy",
+            },
+          ],
         },
       ],
       fooder: [
@@ -300,6 +342,12 @@ export default {
             "Empresa: CNPJ, nome fantasia, endereço, horário de funcionamento, cardápio e preços, e dados do representante legal.",
             "Repasses: dados de identidade e bancários são coletados pela Stripe Connect. A Callo recebe o status da verificação e as informações dos repasses.",
             "Atividade: pedidos, avaliações e relatos.",
+          ],
+          references: [
+            {
+              label: "Política de Privacidade da Stripe",
+              href: "https://stripe.com/br/privacy",
+            },
           ],
         },
       ],
@@ -311,6 +359,12 @@ export default {
             "Localização: sua localização durante o deslocamento e a execução de um serviço aceito.",
             "Repasses: dados de identidade e bancários são coletados pela Stripe Connect. A Callo recebe o status da verificação e as informações dos repasses.",
             "Atividade: serviços, avaliações e relatos.",
+          ],
+          references: [
+            {
+              label: "Política de Privacidade da Stripe",
+              href: "https://stripe.com/br/privacy",
+            },
           ],
         },
       ],

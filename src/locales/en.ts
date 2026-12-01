@@ -229,6 +229,7 @@ export default {
       title: "Legal center",
     },
     otherDocuments: "Other documents",
+    references: "Official references",
     updated: "Last updated: {date}",
   },
 } as const;

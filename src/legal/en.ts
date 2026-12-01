@@ -122,6 +122,16 @@ export default {
             "A payout may be delayed or withheld while your identity verification is pending, while there is an outstanding balance to deduct, or in case of refunds, disputes or suspected fraud related to the ride.",
             "The earnings screen shows the status of each amount: pending, paid, transferred or refunded. Callo is not responsible for delays caused by Stripe, banks or incorrect bank details you provide.",
           ],
+          references: [
+            {
+              label: "Stripe: payout timing",
+              href: "https://docs.stripe.com/payouts",
+            },
+            {
+              label: "Stripe Connected Account Agreement",
+              href: "https://stripe.com/legal/connect-account",
+            },
+          ],
         },
         {
           heading: "Taxes",
@@ -159,6 +169,16 @@ export default {
             "From your Stripe account to your bank, the balance is paid out according to Stripe's payout schedule for your account. Funds may take a few days to become available, depending on the payment method, and the bank usually credits the payout 1 to 2 business days after it is sent. Weekends and bank holidays may add time.",
             "A payout may be delayed or withheld while your identity verification is pending, or in case of refunds, disputes or suspected fraud. Callo is not responsible for delays caused by Stripe, banks or incorrect bank details you provide.",
           ],
+          references: [
+            {
+              label: "Stripe: payout timing",
+              href: "https://docs.stripe.com/payouts",
+            },
+            {
+              label: "Stripe Connected Account Agreement",
+              href: "https://stripe.com/legal/connect-account",
+            },
+          ],
         },
       ],
       servicer: [
@@ -189,6 +209,16 @@ export default {
             "After the service is completed and the customer's payment is confirmed, your share is automatically transferred to your Stripe account, usually within a few minutes.",
             "From your Stripe account to your bank, the balance is paid out according to Stripe's payout schedule for your account. Funds may take a few days to become available, depending on the payment method, and the bank usually credits the payout 1 to 2 business days after it is sent. Weekends and bank holidays may add time.",
             "A payout may be delayed or withheld while your identity verification is pending, or in case of refunds, disputes or suspected fraud. Callo is not responsible for delays caused by Stripe, banks or incorrect bank details you provide.",
+          ],
+          references: [
+            {
+              label: "Stripe: payout timing",
+              href: "https://docs.stripe.com/payouts",
+            },
+            {
+              label: "Stripe Connected Account Agreement",
+              href: "https://stripe.com/legal/connect-account",
+            },
           ],
         },
       ],
@@ -280,6 +310,12 @@ export default {
             "Requests: history of rides, orders and services, prices, ratings given and received.",
             "Payments: card and Pix data are collected and stored by Stripe. Callo receives only what is necessary, such as card brand, last digits and payment status, plus any pending amounts.",
           ],
+          references: [
+            {
+              label: "Stripe Privacy Policy",
+              href: "https://stripe.com/privacy",
+            },
+          ],
         },
       ],
       driver: [
@@ -291,6 +327,12 @@ export default {
             "Payouts: identity and bank data for payouts are collected directly by Stripe Connect. Callo receives the verification status and payout information.",
             "Activity: trips, offers accepted and declined, earnings, cash balances owed, ratings and reports.",
           ],
+          references: [
+            {
+              label: "Stripe Privacy Policy",
+              href: "https://stripe.com/privacy",
+            },
+          ],
         },
       ],
       fooder: [
@@ -300,6 +342,12 @@ export default {
             "Business: CNPJ, trade name, address, opening hours, menu and prices, and data of the legal representative.",
             "Payouts: identity and bank data are collected by Stripe Connect. Callo receives the verification status and payout information.",
             "Activity: orders, ratings and reports.",
+          ],
+          references: [
+            {
+              label: "Stripe Privacy Policy",
+              href: "https://stripe.com/privacy",
+            },
           ],
         },
       ],
@@ -311,6 +359,12 @@ export default {
             "Location: your location during travel to and execution of an accepted service.",
             "Payouts: identity and bank data are collected by Stripe Connect. Callo receives the verification status and payout information.",
             "Activity: services, ratings and reports.",
+          ],
+          references: [
+            {
+              label: "Stripe Privacy Policy",
+              href: "https://stripe.com/privacy",
+            },
           ],
         },
       ],
