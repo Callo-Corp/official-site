@@ -114,6 +114,16 @@ export default {
           ],
         },
         {
+          heading: "When payouts arrive",
+          paragraphs: [
+            "Card and Pix rides: after the ride is completed and the customer's payment is confirmed, your share is automatically transferred to your Stripe account, usually within a few minutes. If a transfer fails, it is retried automatically.",
+            "From your Stripe account to your bank: the balance is paid out according to Stripe's payout schedule for your account. Funds may take a few days to become available, depending on the payment method, and the bank usually credits the payout 1 to 2 business days after it is sent. Weekends and bank holidays may add time.",
+            "Cash rides: you receive the money from the customer at the end of the ride, so there is no payout. Only the commission you owe is recorded and deducted from your next transfers.",
+            "A payout may be delayed or withheld while your identity verification is pending, while there is an outstanding balance to deduct, or in case of refunds, disputes or suspected fraud related to the ride.",
+            "The earnings screen shows the status of each amount: pending, paid, transferred or refunded. Callo is not responsible for delays caused by Stripe, banks or incorrect bank details you provide.",
+          ],
+        },
+        {
           heading: "Taxes",
           paragraphs: [
             "You are solely responsible for declaring your income and paying all taxes and contributions arising from your activity.",
@@ -142,6 +152,14 @@ export default {
             "You are responsible for issuing invoices (notas fiscais) to customers and for all taxes on your sales.",
           ],
         },
+        {
+          heading: "When payouts arrive",
+          paragraphs: [
+            "After the order is completed and the customer's payment is confirmed, your share is automatically transferred to your Stripe account, usually within a few minutes.",
+            "From your Stripe account to your bank, the balance is paid out according to Stripe's payout schedule for your account. Funds may take a few days to become available, depending on the payment method, and the bank usually credits the payout 1 to 2 business days after it is sent. Weekends and bank holidays may add time.",
+            "A payout may be delayed or withheld while your identity verification is pending, or in case of refunds, disputes or suspected fraud. Callo is not responsible for delays caused by Stripe, banks or incorrect bank details you provide.",
+          ],
+        },
       ],
       servicer: [
         {
@@ -163,6 +181,14 @@ export default {
             "Payouts are made through Stripe Connect after identity verification, with Callo's commission deducted as shown in the app.",
             "You are responsible for issuing fiscal documents and paying all taxes on your services.",
             "When travel to the service involves a Callo driver, the driver terms apply to that trip.",
+          ],
+        },
+        {
+          heading: "When payouts arrive",
+          paragraphs: [
+            "After the service is completed and the customer's payment is confirmed, your share is automatically transferred to your Stripe account, usually within a few minutes.",
+            "From your Stripe account to your bank, the balance is paid out according to Stripe's payout schedule for your account. Funds may take a few days to become available, depending on the payment method, and the bank usually credits the payout 1 to 2 business days after it is sent. Weekends and bank holidays may add time.",
+            "A payout may be delayed or withheld while your identity verification is pending, or in case of refunds, disputes or suspected fraud. Callo is not responsible for delays caused by Stripe, banks or incorrect bank details you provide.",
           ],
         },
       ],

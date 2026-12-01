@@ -114,6 +114,16 @@ export default {
           ],
         },
         {
+          heading: "Quando os repasses caem",
+          paragraphs: [
+            "Corridas com cartão e Pix: depois que a corrida é concluída e o pagamento do cliente é confirmado, sua parte é transferida automaticamente para sua conta Stripe, normalmente em poucos minutos. Se uma transferência falhar, ela é tentada novamente de forma automática.",
+            "Da sua conta Stripe para o seu banco: o saldo é pago conforme o calendário de repasses da Stripe para a sua conta. Os valores podem levar alguns dias para ficar disponíveis, dependendo da forma de pagamento, e o banco costuma creditar o repasse de 1 a 2 dias úteis após o envio. Fins de semana e feriados bancários podem aumentar esse prazo.",
+            "Corridas em dinheiro: você recebe o dinheiro do cliente no fim da corrida, então não há repasse. Apenas a comissão devida é registrada e descontada dos seus próximos repasses.",
+            "Um repasse pode ser atrasado ou retido enquanto a verificação de identidade estiver pendente, enquanto houver saldo devedor a descontar, ou em caso de reembolsos, contestações ou suspeita de fraude relacionados à corrida.",
+            "A tela de ganhos mostra a situação de cada valor: pendente, pago, transferido ou reembolsado. A Callo não se responsabiliza por atrasos causados pela Stripe, por bancos ou por dados bancários incorretos informados por você.",
+          ],
+        },
+        {
           heading: "Tributos",
           paragraphs: [
             "Você é o único responsável por declarar sua renda e pagar todos os tributos e contribuições decorrentes da sua atividade.",
@@ -142,6 +152,14 @@ export default {
             "Você é responsável por emitir notas fiscais aos clientes e por todos os tributos sobre suas vendas.",
           ],
         },
+        {
+          heading: "Quando os repasses caem",
+          paragraphs: [
+            "Depois que o pedido é concluído e o pagamento do cliente é confirmado, sua parte é transferida automaticamente para sua conta Stripe, normalmente em poucos minutos.",
+            "Da sua conta Stripe para o seu banco, o saldo é pago conforme o calendário de repasses da Stripe para a sua conta. Os valores podem levar alguns dias para ficar disponíveis, dependendo da forma de pagamento, e o banco costuma creditar o repasse de 1 a 2 dias úteis após o envio. Fins de semana e feriados bancários podem aumentar esse prazo.",
+            "Um repasse pode ser atrasado ou retido enquanto a verificação de identidade estiver pendente, ou em caso de reembolsos, contestações ou suspeita de fraude. A Callo não se responsabiliza por atrasos causados pela Stripe, por bancos ou por dados bancários incorretos informados por você.",
+          ],
+        },
       ],
       servicer: [
         {
@@ -163,6 +181,14 @@ export default {
             "Os repasses são feitos pela Stripe Connect após a verificação de identidade, com a comissão da Callo descontada conforme mostrado no app.",
             "Você é responsável por emitir documentos fiscais e pagar todos os tributos sobre seus serviços.",
             "Quando o deslocamento até o serviço envolver um motorista da Callo, os termos do motorista se aplicam a essa viagem.",
+          ],
+        },
+        {
+          heading: "Quando os repasses caem",
+          paragraphs: [
+            "Depois que o serviço é concluído e o pagamento do cliente é confirmado, sua parte é transferida automaticamente para sua conta Stripe, normalmente em poucos minutos.",
+            "Da sua conta Stripe para o seu banco, o saldo é pago conforme o calendário de repasses da Stripe para a sua conta. Os valores podem levar alguns dias para ficar disponíveis, dependendo da forma de pagamento, e o banco costuma creditar o repasse de 1 a 2 dias úteis após o envio. Fins de semana e feriados bancários podem aumentar esse prazo.",
+            "Um repasse pode ser atrasado ou retido enquanto a verificação de identidade estiver pendente, ou em caso de reembolsos, contestações ou suspeita de fraude. A Callo não se responsabiliza por atrasos causados pela Stripe, por bancos ou por dados bancários incorretos informados por você.",
           ],
         },
       ],
