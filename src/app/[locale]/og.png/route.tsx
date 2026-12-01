@@ -1,6 +1,11 @@
 import { ImageResponse } from "next/og";
 
-import { defaultLocale, isLocale, type Locale } from "@/locales/config";
+import {
+  defaultLocale,
+  isLocale,
+  type Locale,
+  locales,
+} from "@/locales/config";
 import en from "@/locales/en";
 import pt from "@/locales/pt";
 
@@ -8,27 +13,16 @@ const dictionaries: Record<Locale, typeof en | typeof pt> = { en, pt };
 
 const size = { width: 1200, height: 630 };
 
-export function generateImageMetadata({
-  params,
-}: {
-  params: { locale: string };
-}) {
-  return [
-    {
-      id: "default",
-      alt: dictionaries[isLocale(params.locale) ? params.locale : defaultLocale]
-        .metadata.imageAlt,
-      size,
-      contentType: "image/png",
-    },
-  ];
+export const dynamic = "force-static";
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
 }
 
-export default async function OpenGraphImage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export async function GET(
+  _request: Request,
+  { params }: RouteContext<"/[locale]/og.png">,
+) {
   const { locale } = await params;
   const dictionary = dictionaries[isLocale(locale) ? locale : defaultLocale];
 

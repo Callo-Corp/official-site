@@ -11,35 +11,66 @@ pnpm install
 pnpm dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The root URL redirects to
-`/en` or `/pt` based on the browser's `Accept-Language` header.
+Open [http://localhost:3000](http://localhost:3000). The root page redirects to
+`/en/` or `/pt/` based on the browser's preferred languages.
 
 > `next dev` writes the block between `BEGIN:nextjs-agent-rules` and
 > `END:nextjs-agent-rules` in [AGENTS.md](AGENTS.md). Keep project rules
 > outside that block.
 
-## Production
+## Static export
+
+The site is a static export (`output: "export"` with `trailingSlash: true`).
+`pnpm build` writes every page, the sitemap, robots file, manifest and Open
+Graph images to `out/`, which can be served by any static host. To preview it:
 
 ```bash
 pnpm build
-pnpm start
+python3 -m http.server 4173 --directory out
 ```
 
-Every page, the sitemap, robots file, manifest and Open Graph images are
-prerendered at build time.
+Because there is no server, features that need one are not available:
+proxy/middleware, redirects, rewrites, headers, Server Actions and the default
+`next/image` loader.
+
+### Environment variables
+
+Both are optional locally and set by the deploy workflow.
+
+| Variable                | Description                                                                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`  | Public URL including the base path. Used for canonical URLs, sitemap, robots and images. Defaults to `http://localhost:3000`. |
+| `NEXT_PUBLIC_BASE_PATH` | Path prefix when the site is not served at the domain root, such as `/official-site`. Defaults to empty.                      |
+
+## Deploy
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on pull
+requests and pushes to `main`:
+
+1. Lint, format check and type check.
+2. Static build, with `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH` taken
+   from the GitHub Pages configuration.
+3. On `main` only, upload `out/` and deploy it to GitHub Pages.
+
+One-time setup in the repository: **Settings → Pages → Build and deployment →
+Source: GitHub Actions**.
+
+Without a custom domain, the site is served at
+`https://<owner>.github.io/official-site/`. To use a custom domain, set it in
+**Settings → Pages → Custom domain** and create the DNS records GitHub asks
+for. The next deploy picks up the new URL and base path automatically.
 
 ## Scripts
 
-| Command             | Description                   |
-| ------------------- | ----------------------------- |
-| `pnpm dev`          | Start the development server. |
-| `pnpm build`        | Build for production.         |
-| `pnpm start`        | Serve the production build.   |
-| `pnpm lint`         | Lint.                         |
-| `pnpm lint:fix`     | Lint and auto-fix.            |
-| `pnpm format`       | Format with Prettier.         |
-| `pnpm format:check` | Check formatting.             |
-| `pnpm ts:check`     | Type-check without emitting.  |
+| Command             | Description                          |
+| ------------------- | ------------------------------------ |
+| `pnpm dev`          | Start the development server.        |
+| `pnpm build`        | Build the static export.             |
+| `pnpm lint`         | Lint.                                |
+| `pnpm lint:fix`     | Lint and auto-fix.                   |
+| `pnpm format`       | Format with Prettier.                |
+| `pnpm format:check` | Check formatting.                    |
+| `pnpm ts:check`     | Generate route types and type-check. |
 
 ## Pages
 
@@ -84,13 +115,14 @@ structured data.
 
 Defined in `src/constants.ts`.
 
-| Constant           | Description                                                          |
-| ------------------ | -------------------------------------------------------------------- |
-| `SITE_URL`         | Production URL. Used for canonical URLs, sitemap, robots and images. |
-| `SITE_NAME`        | Brand name used in titles and structured data.                       |
-| `LEGAL_EMAIL`      | Contact shown in the terms of use.                                   |
-| `PRIVACY_EMAIL`    | Data protection officer contact shown in the privacy policies.       |
-| `LEGAL_UPDATED_AT` | Last update date of the legal documents (`YYYY-MM-DD`).              |
+| Constant           | Description                                                    |
+| ------------------ | -------------------------------------------------------------- |
+| `SITE_URL`         | Public URL, from `NEXT_PUBLIC_SITE_URL`.                       |
+| `BASE_PATH`        | Path prefix, from `NEXT_PUBLIC_BASE_PATH`.                     |
+| `SITE_NAME`        | Brand name used in titles and structured data.                 |
+| `LEGAL_EMAIL`      | Contact shown in the terms of use.                             |
+| `PRIVACY_EMAIL`    | Data protection officer contact shown in the privacy policies. |
+| `LEGAL_UPDATED_AT` | Last update date of the legal documents (`YYYY-MM-DD`).        |
 
 ## SEO
 
@@ -98,7 +130,7 @@ Defined in `src/constants.ts`.
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
 | Title and description  | `generateMetadata` in each page, built with `buildPageMetadata`.                                     |
 | Canonical and hreflang | `buildPageMetadata` (`en`, `pt-BR` and `x-default`).                                                 |
-| Open Graph and X cards | `buildPageMetadata` and `src/app/[locale]/opengraph-image.tsx`.                                      |
+| Open Graph and X cards | `buildPageMetadata` and `src/app/[locale]/og.png/route.tsx`.                                         |
 | Sitemap                | `src/app/sitemap.ts` (`/sitemap.xml`), with language alternates.                                     |
 | Robots                 | `src/app/robots.ts` (`/robots.txt`).                                                                 |
 | Web app manifest       | `src/app/manifest.ts` (`/manifest.webmanifest`).                                                     |
@@ -118,7 +150,8 @@ To add a page:
 After the first deploy to the production domain:
 
 1. Open [Google Search Console](https://search.google.com/search-console) and
-   add a **Domain** property with the domain from `SITE_URL`.
+   add a **Domain** property with the site's domain. Search engines only read
+   `robots.txt` at the domain root, so this step requires a custom domain.
 2. Verify ownership with the DNS TXT record Google provides, added at the
    domain's DNS provider. If you use the **URL prefix** property with the HTML
    tag method instead, add the token to `verification.google` in
@@ -143,6 +176,7 @@ link previews with the
 ```
 src/
   app/
+    (root)/         # Root page that redirects to the preferred locale
     [locale]/       # Pages, layout and Open Graph image per locale
     globals.css     # Tailwind theme with the brand colors and fonts
     sitemap.ts      # sitemap.xml
@@ -150,6 +184,7 @@ src/
     manifest.ts     # manifest.webmanifest
   components/
     brand/          # Logo
+    locale/         # Client-side locale redirect
     home/           # Home-only components
     layout/         # Header and footer
     motion/         # Scroll reveal animation
@@ -157,8 +192,7 @@ src/
   legal/            # Legal document content, types and styles per account type
   locales/          # next-international setup and dictionaries
   seo/              # Page metadata builder
-  constants.ts      # Site URL, contacts and legal update date
-  proxy.ts          # Locale detection and redirect
+  constants.ts      # Site URL, base path, contacts and legal update date
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit convention and

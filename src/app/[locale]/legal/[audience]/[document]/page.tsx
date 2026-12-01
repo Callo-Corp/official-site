@@ -77,7 +77,7 @@ export default async function LegalDocumentPage({
     timeZone: "UTC",
   }).format(new Date(LEGAL_UPDATED_AT));
 
-  const pageUrl = `${SITE_URL}/${locale}/legal/${audience}/${document}`;
+  const pageUrl = `${SITE_URL}/${locale}/legal/${audience}/${document}/`;
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pt-12 pb-24 sm:px-8 lg:pt-16">
@@ -106,13 +106,13 @@ export default async function LegalDocumentPage({
                   "@type": "ListItem",
                   position: 1,
                   name: tNav("home"),
-                  item: `${SITE_URL}/${locale}`,
+                  item: `${SITE_URL}/${locale}/`,
                 },
                 {
                   "@type": "ListItem",
                   position: 2,
                   name: tNav("legal"),
-                  item: `${SITE_URL}/${locale}/legal`,
+                  item: `${SITE_URL}/${locale}/legal/`,
                 },
                 {
                   "@type": "ListItem",

@@ -23,10 +23,12 @@ const pages: {
   ),
 ];
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((page) =>
     locales.map((locale) => ({
-      url: `${SITE_URL}/${locale}${page.path}`,
+      url: `${SITE_URL}/${locale}${page.path}/`,
       lastModified: page.lastModified ?? new Date(),
       changeFrequency: page.changeFrequency,
       priority: page.priority,
@@ -35,10 +37,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
           ...Object.fromEntries(
             locales.map((option) => [
               languageTags[option],
-              `${SITE_URL}/${option}${page.path}`,
+              `${SITE_URL}/${option}${page.path}/`,
             ]),
           ),
-          "x-default": `${SITE_URL}/${defaultLocale}${page.path}`,
+          "x-default": `${SITE_URL}/${defaultLocale}${page.path}/`,
         },
       },
     })),

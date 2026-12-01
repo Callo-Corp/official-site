@@ -28,7 +28,7 @@ export function buildPageMetadata({
 }: PageMetadataInput): Metadata {
   const fullTitle = isHome ? title : `${title} | ${SITE_NAME}`;
   const image = {
-    url: `/${locale}/opengraph-image/default`,
+    url: `/${locale}/og.png`,
     width: 1200,
     height: 630,
     type: "image/png",
@@ -39,12 +39,12 @@ export function buildPageMetadata({
     title: isHome ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: `/${locale}${path}`,
+      canonical: `/${locale}${path}/`,
       languages: {
         ...Object.fromEntries(
-          locales.map((option) => [languageTags[option], `/${option}${path}`]),
+          locales.map((option) => [languageTags[option], `/${option}${path}/`]),
         ),
-        "x-default": `/${defaultLocale}${path}`,
+        "x-default": `/${defaultLocale}${path}/`,
       },
     },
     openGraph: {
@@ -54,7 +54,7 @@ export function buildPageMetadata({
       alternateLocale: locales
         .filter((option) => option !== locale)
         .map((option) => openGraphLocales[option]),
-      url: `/${locale}${path}`,
+      url: `/${locale}${path}/`,
       title: fullTitle,
       description,
       images: [image],

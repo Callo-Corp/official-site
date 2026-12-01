@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
+import { BASE_PATH } from "./src/constants";
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  trailingSlash: true,
+  basePath: BASE_PATH,
   reactCompiler: true,
   turbopack: {
     rules: {

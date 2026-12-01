@@ -105,8 +105,8 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
           "@graph": [
             {
               "@type": "AboutPage",
-              "@id": `${SITE_URL}/${locale}/about`,
-              url: `${SITE_URL}/${locale}/about`,
+              "@id": `${SITE_URL}/${locale}/about/`,
+              url: `${SITE_URL}/${locale}/about/`,
               name: tMetadata("title"),
               description: tMetadata("description"),
               inLanguage: languageTags[locale],
@@ -120,13 +120,13 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
                   "@type": "ListItem",
                   position: 1,
                   name: tNav("home"),
-                  item: `${SITE_URL}/${locale}`,
+                  item: `${SITE_URL}/${locale}/`,
                 },
                 {
                   "@type": "ListItem",
                   position: 2,
                   name: tNav("about"),
-                  item: `${SITE_URL}/${locale}/about`,
+                  item: `${SITE_URL}/${locale}/about/`,
                 },
               ],
             },
