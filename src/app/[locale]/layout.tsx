@@ -7,7 +7,7 @@ import { notFound } from "next/navigation";
 import { I18nProviderClient } from "@/locales/client";
 import { isLocale } from "@/locales/config";
 import {
-  getI18n,
+  getScopedI18n,
   getStaticParams,
   setStaticParamsLocale,
 } from "@/locales/server";
@@ -38,11 +38,11 @@ export async function generateMetadata({
   }
 
   setStaticParamsLocale(locale);
-  const t = await getI18n();
+  const t = await getScopedI18n("metadata");
 
   return {
-    title: t("metadata.title"),
-    description: t("metadata.description"),
+    title: t("title"),
+    description: t("description"),
   };
 }
 

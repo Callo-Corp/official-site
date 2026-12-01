@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { isLocale } from "@/locales/config";
-import { getI18n, setStaticParamsLocale } from "@/locales/server";
+import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -14,7 +14,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
 
   setStaticParamsLocale(locale);
 
-  const t = await getI18n();
+  const t = await getScopedI18n("home");
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
@@ -29,7 +29,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         />
         <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
           <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            {t("home.getStarted", {
+            {t("getStarted", {
               file: (
                 <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
                   page.tsx
@@ -38,13 +38,13 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             })}
           </h1>
           <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            {t("home.help", {
+            {t("help", {
               templates: (
                 <Link
                   href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
                   className="font-medium text-zinc-950 dark:text-zinc-50"
                 >
-                  {t("home.templates")}
+                  {t("templates")}
                 </Link>
               ),
               learning: (
@@ -52,7 +52,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                   href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
                   className="font-medium text-zinc-950 dark:text-zinc-50"
                 >
-                  {t("home.learning")}
+                  {t("learning")}
                 </Link>
               ),
             })}
@@ -72,7 +72,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
               width={16}
               height={14}
             />
-            {t("home.deploy")}
+            {t("deploy")}
           </Link>
           <Link
             className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
@@ -80,7 +80,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            {t("home.docs")}
+            {t("docs")}
           </Link>
         </div>
       </main>
