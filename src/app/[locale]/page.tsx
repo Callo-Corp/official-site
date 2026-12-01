@@ -13,6 +13,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   }
 
   setStaticParamsLocale(locale);
+
   const t = await getI18n();
 
   return (
