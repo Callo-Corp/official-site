@@ -6,4 +6,26 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
+## Development Commands
+
+Format and Linting
+
+```bash
+pnpm format
+pnpm lint:fix
+```
+
+Checks
+
+```bash
+pnpm ts:check
+pnpm test
+pnpm build
+```
+
+## Rules
+
+- Sempre use <Image/> em vez de <img/> para imagens
+- Sempre use <Link/> em vez de <a/> para tags
+
 <!-- END:nextjs-agent-rules -->
