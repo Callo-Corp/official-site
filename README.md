@@ -29,6 +29,11 @@ pnpm build
 python3 -m http.server 4173 --directory out
 ```
 
+Unmatched URLs show `src/app/global-not-found.tsx`, exported as `404.html`,
+which GitHub Pages serves automatically. In `pnpm dev`, a URL with a parameter
+missing from `generateStaticParams` shows an error instead of the 404 page;
+this only happens in development.
+
 Because there is no server, features that need one are not available:
 proxy/middleware, redirects, rewrites, headers, Server Actions and the default
 `next/image` loader.
@@ -178,6 +183,7 @@ src/
   app/
     (root)/         # Root page that redirects to the preferred locale
     [locale]/       # Pages, layout and Open Graph image per locale
+    global-not-found.tsx # Bilingual 404 page, exported as 404.html
     globals.css     # Tailwind theme with the brand colors and fonts
     sitemap.ts      # sitemap.xml
     robots.ts       # robots.txt
