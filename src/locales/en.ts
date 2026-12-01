@@ -29,7 +29,8 @@ export default {
     legal: "Legal",
     madeIn: "Built in Brazil",
     rights: "© {year} Callo. All rights reserved.",
-    tagline: "Rides, food and services. One account, one app.",
+    tagline:
+      "Call a ride, a meal or the right professional. One account, one app.",
   },
   home: {
     hero: {
@@ -73,7 +74,7 @@ export default {
       eyebrow: "How it works",
       s1Text:
         "Sign in once and choose what you need: a ride, a meal or a professional.",
-      s1Title: "Choose",
+      s1Title: "Call",
       s2Text: "See the price before you confirm. Pay with card, Pix or cash.",
       s2Title: "Confirm",
       s3Text:
@@ -98,7 +99,7 @@ export default {
       },
       subtitle:
         "Callo connects people who need something with people who do it well. Partners keep their independence and get transparent tools.",
-      title: "Work with Callo",
+      title: "Your next job is one call away",
     },
     safety: {
       documents: {
@@ -144,7 +145,7 @@ export default {
       button: "Learn about Callo",
       subtitle:
         "Callo is getting ready to launch across Brazil. Rides come first, with Food and Services right behind.",
-      title: "Your day, in one app.",
+      title: "You call. The job gets done.",
     },
   },
   about: {
@@ -156,7 +157,7 @@ export default {
     },
     story: {
       p1: "Today, a person needs one app to call a car, another to order food and a list of contacts to find a reliable electrician. Each has its own account, its own payment and its own way of doing things.",
-      p2: "Callo was born to bring these three needs together. The customer has one account and one history. Each product keeps its own rules, so a ride is treated like a ride, a food order like a food order and a service like a service.",
+      p2: "Callo was born to bring these three needs together. The customer has one account and one history. Each product keeps its own rules, so a ride is treated like a ride, a food order like a food order and a service like a service. The name says it all: you call, someone does the job.",
       p3: "Behind every request there are people: drivers, restaurants and professionals who deserve fair rules, clear earnings and respect. Building for both sides is the core of what we do.",
       title: "Why we exist",
     },

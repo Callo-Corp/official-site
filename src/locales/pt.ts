@@ -29,7 +29,8 @@ export default {
     legal: "Jurídico",
     madeIn: "Feito no Brasil",
     rights: "© {year} Callo. Todos os direitos reservados.",
-    tagline: "Corridas, comida e serviços. Uma conta, um app.",
+    tagline:
+      "Chame uma corrida, uma refeição ou o profissional certo. Uma conta, um app.",
   },
   home: {
     hero: {
@@ -73,7 +74,7 @@ export default {
       eyebrow: "Como funciona",
       s1Text:
         "Entre uma vez e escolha o que precisa: uma corrida, uma refeição ou um profissional.",
-      s1Title: "Escolha",
+      s1Title: "Chame",
       s2Text:
         "Veja o preço antes de confirmar. Pague com cartão, Pix ou dinheiro.",
       s2Title: "Confirme",
@@ -99,7 +100,7 @@ export default {
       },
       subtitle:
         "A Callo conecta quem precisa de algo a quem faz isso bem. Parceiros mantêm sua independência e têm ferramentas transparentes.",
-      title: "Trabalhe com a Callo",
+      title: "Seu próximo trabalho está a um chamado",
     },
     safety: {
       documents: {
@@ -145,7 +146,7 @@ export default {
       button: "Conheça a Callo",
       subtitle:
         "A Callo está se preparando para chegar a todo o Brasil. As corridas vêm primeiro, com Comida e Serviços logo em seguida.",
-      title: "Seu dia, em um só app.",
+      title: "Você chama. O trabalho acontece.",
     },
   },
   about: {
@@ -157,7 +158,7 @@ export default {
     },
     story: {
       p1: "Hoje, uma pessoa precisa de um app para chamar um carro, outro para pedir comida e uma lista de contatos para encontrar um eletricista de confiança. Cada um tem sua conta, seu pagamento e seu jeito de funcionar.",
-      p2: "A Callo nasceu para unir essas três necessidades. O cliente tem uma conta e um histórico. Cada produto mantém suas próprias regras: uma corrida é tratada como corrida, um pedido de comida como pedido de comida e um serviço como serviço.",
+      p2: "A Callo nasceu para unir essas três necessidades. O cliente tem uma conta e um histórico. Cada produto mantém suas próprias regras: uma corrida é tratada como corrida, um pedido de comida como pedido de comida e um serviço como serviço. O nome já diz tudo: você chama, alguém faz o trabalho.",
       p3: "Por trás de cada pedido existem pessoas: motoristas, restaurantes e profissionais que merecem regras justas, ganhos claros e respeito. Construir para os dois lados é o centro do que fazemos.",
       title: "Por que existimos",
     },
