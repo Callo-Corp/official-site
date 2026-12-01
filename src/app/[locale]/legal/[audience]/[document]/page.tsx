@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { LEGAL_UPDATED_AT } from "@/constants";
+import JsonLd from "@/components/seo/JsonLd";
+import { LEGAL_UPDATED_AT, SITE_URL } from "@/constants";
 import { audienceStyles } from "@/legal/audienceStyles";
 import { getLegalDocument } from "@/legal/documents";
 import {
@@ -12,8 +13,9 @@ import {
   isLegalDocument,
   legalDocuments,
 } from "@/legal/types";
-import { isLocale } from "@/locales/config";
+import { isLocale, languageTags } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
+import { buildPageMetadata } from "@/seo/metadata";
 
 export function generateStaticParams() {
   return audiences.flatMap((audience) =>
@@ -36,11 +38,18 @@ export async function generateMetadata({
 
   setStaticParamsLocale(locale);
   const t = await getScopedI18n("legal");
+  const tMetadata = await getScopedI18n("metadata");
 
-  return {
-    title: `${t(`documents.${document}`)} · ${t(`audiences.${audience}.name`)} · Callo`,
+  return buildPageMetadata({
+    locale,
+    path: `/legal/${audience}/${document}`,
+    imageAlt: tMetadata("imageAlt"),
+    title: tMetadata("legalDocument", {
+      document: t(`documents.${document}`),
+      audience: t(`audiences.${audience}.name`),
+    }),
     description: getLegalDocument(locale, document, audience).intro,
-  };
+  });
 }
 
 export default async function LegalDocumentPage({
@@ -59,6 +68,8 @@ export default async function LegalDocumentPage({
   setStaticParamsLocale(locale);
 
   const t = await getScopedI18n("legal");
+  const tNav = await getScopedI18n("nav");
+  const tMetadata = await getScopedI18n("metadata");
   const { intro, sections } = getLegalDocument(locale, document, audience);
   const styles = audienceStyles[audience];
   const updatedAt = new Intl.DateTimeFormat(locale, {
@@ -66,8 +77,54 @@ export default async function LegalDocumentPage({
     timeZone: "UTC",
   }).format(new Date(LEGAL_UPDATED_AT));
 
+  const pageUrl = `${SITE_URL}/${locale}/legal/${audience}/${document}`;
+
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pt-12 pb-24 sm:px-8 lg:pt-16">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebPage",
+              "@id": pageUrl,
+              url: pageUrl,
+              name: tMetadata("legalDocument", {
+                document: t(`documents.${document}`),
+                audience: t(`audiences.${audience}.name`),
+              }),
+              description: intro,
+              inLanguage: languageTags[locale],
+              dateModified: LEGAL_UPDATED_AT,
+              isPartOf: { "@id": `${SITE_URL}/#website` },
+              publisher: { "@id": `${SITE_URL}/#organization` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: tNav("home"),
+                  item: `${SITE_URL}/${locale}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: tNav("legal"),
+                  item: `${SITE_URL}/${locale}/legal`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 3,
+                  name: t(`documents.${document}`),
+                  item: pageUrl,
+                },
+              ],
+            },
+          ],
+        }}
+      />
       <Link
         href={`/${locale}/legal`}
         className="inline-flex items-center gap-1 text-sm font-medium text-muted hover:text-text"
@@ -102,7 +159,9 @@ export default async function LegalDocumentPage({
           {t(`documents.${document}`)}
         </h1>
         <p className="text-sm text-muted">
-          {t("updated", { date: updatedAt })}
+          <time dateTime={LEGAL_UPDATED_AT}>
+            {t("updated", { date: updatedAt })}
+          </time>
         </p>
         <p className="max-w-3xl text-lg leading-8 text-text/85">{intro}</p>
       </header>

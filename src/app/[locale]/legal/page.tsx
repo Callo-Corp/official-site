@@ -10,10 +10,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import Reveal from "@/components/motion/Reveal";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/constants";
 import { audienceStyles } from "@/legal/audienceStyles";
 import { type Audience, audiences, legalDocuments } from "@/legal/types";
 import { isLocale } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
+import { buildPageMetadata } from "@/seo/metadata";
 
 const audienceIcons: Record<Audience, typeof LuUser> = {
   customer: LuUser,
@@ -32,9 +35,16 @@ export async function generateMetadata({
   }
 
   setStaticParamsLocale(locale);
-  const t = await getScopedI18n("legal.hub");
+  const t = await getScopedI18n("metadata.legal");
+  const tImage = await getScopedI18n("metadata");
 
-  return { title: `${t("title")} · Callo`, description: t("subtitle") };
+  return buildPageMetadata({
+    locale,
+    path: "/legal",
+    imageAlt: tImage("imageAlt"),
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function Legal({ params }: PageProps<"/[locale]/legal">) {
@@ -47,10 +57,35 @@ export default async function Legal({ params }: PageProps<"/[locale]/legal">) {
   setStaticParamsLocale(locale);
 
   const t = await getScopedI18n("legal");
+  const tNav = await getScopedI18n("nav");
 
   return (
     <section className="mx-auto w-full max-w-6xl px-5 pt-20 pb-24 sm:px-8 lg:pt-28">
-      <Reveal className="flex max-w-2xl flex-col gap-5">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: tNav("home"),
+                  item: `${SITE_URL}/${locale}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: tNav("legal"),
+                  item: `${SITE_URL}/${locale}/legal`,
+                },
+              ],
+            },
+          ],
+        }}
+      />
+      <div className="flex max-w-2xl flex-col gap-5">
         <span className="text-sm font-semibold tracking-widest text-accent uppercase">
           {t("hub.eyebrow")}
         </span>
@@ -58,7 +93,7 @@ export default async function Legal({ params }: PageProps<"/[locale]/legal">) {
           {t("hub.title")}
         </h1>
         <p className="text-lg leading-8 text-muted">{t("hub.subtitle")}</p>
-      </Reveal>
+      </div>
 
       <div className="mt-14 grid gap-5 md:grid-cols-2">
         {audiences.map((audience, index) => {

@@ -1,8 +1,20 @@
 export default {
   metadata: {
+    about: {
+      description:
+        "Meet Callo, the Brazilian app that brings rides, food delivery and home services together in one account, with fair rules for drivers and partners.",
+      title: "About Callo: one app for rides, food and services",
+    },
     description:
-      "Callo is one app to request rides, order food and hire everyday services in Brazil.",
-    title: "Callo — Rides, food and services in one app",
+      "Request a ride, order food and hire electricians or technicians with one account. Callo is the all-in-one app for rides, delivery and services in Brazil.",
+    imageAlt: "Callo — Rides, food and services in one app",
+    legal: {
+      description:
+        "Terms of use and privacy policies of Callo for customers, drivers, restaurants and service professionals, in line with Brazilian law and the LGPD.",
+      title: "Legal center: terms of use and privacy policies",
+    },
+    legalDocument: "{document} for {audience}",
+    title: "Callo — Rides, food delivery and services in one app",
   },
   nav: {
     about: "About",

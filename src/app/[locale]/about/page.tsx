@@ -11,8 +11,11 @@ import { notFound } from "next/navigation";
 
 import Logo from "@/components/brand/Logo";
 import Reveal from "@/components/motion/Reveal";
-import { isLocale } from "@/locales/config";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE_URL } from "@/constants";
+import { isLocale, languageTags } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
+import { buildPageMetadata } from "@/seo/metadata";
 
 export async function generateMetadata({
   params,
@@ -24,9 +27,16 @@ export async function generateMetadata({
   }
 
   setStaticParamsLocale(locale);
-  const t = await getScopedI18n("about.hero");
+  const t = await getScopedI18n("metadata.about");
+  const tImage = await getScopedI18n("metadata");
 
-  return { title: t("eyebrow"), description: t("subtitle") };
+  return buildPageMetadata({
+    locale,
+    path: "/about",
+    imageAlt: tImage("imageAlt"),
+    title: t("title"),
+    description: t("description"),
+  });
 }
 
 export default async function About({ params }: PageProps<"/[locale]/about">) {
@@ -39,6 +49,8 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
   setStaticParamsLocale(locale);
 
   const t = await getScopedI18n("about");
+  const tNav = await getScopedI18n("nav");
+  const tMetadata = await getScopedI18n("metadata.about");
 
   const numbers = [
     { value: "3", label: t("numbers.products") },
@@ -87,6 +99,40 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "AboutPage",
+              "@id": `${SITE_URL}/${locale}/about`,
+              url: `${SITE_URL}/${locale}/about`,
+              name: tMetadata("title"),
+              description: tMetadata("description"),
+              inLanguage: languageTags[locale],
+              isPartOf: { "@id": `${SITE_URL}/#website` },
+              about: { "@id": `${SITE_URL}/#organization` },
+            },
+            {
+              "@type": "BreadcrumbList",
+              itemListElement: [
+                {
+                  "@type": "ListItem",
+                  position: 1,
+                  name: tNav("home"),
+                  item: `${SITE_URL}/${locale}`,
+                },
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: tNav("about"),
+                  item: `${SITE_URL}/${locale}/about`,
+                },
+              ],
+            },
+          ],
+        }}
+      />
       <section className="relative overflow-hidden">
         <div
           aria-hidden="true"
@@ -95,7 +141,7 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
           <Logo className="size-full" />
         </div>
         <div className="relative mx-auto max-w-6xl px-5 pt-20 pb-16 sm:px-8 lg:pt-28">
-          <Reveal className="flex max-w-3xl flex-col gap-6">
+          <div className="flex max-w-3xl flex-col gap-6">
             <span className="text-sm font-semibold tracking-widest text-accent uppercase">
               {t("hero.eyebrow")}
             </span>
@@ -105,7 +151,7 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
             <p className="max-w-2xl text-xl leading-9 text-muted">
               {t("hero.subtitle")}
             </p>
-          </Reveal>
+          </div>
 
           <div className="mt-16 grid gap-4 sm:grid-cols-3">
             {numbers.map((number, index) => (

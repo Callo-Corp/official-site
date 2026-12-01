@@ -11,6 +11,7 @@ import {
   LuUtensils,
   LuWrench,
 } from "react-icons/lu";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -18,6 +19,29 @@ import PhoneMockup from "@/components/home/PhoneMockup";
 import Reveal from "@/components/motion/Reveal";
 import { isLocale } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
+import { buildPageMetadata } from "@/seo/metadata";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+
+  if (!isLocale(locale)) {
+    return {};
+  }
+
+  setStaticParamsLocale(locale);
+  const t = await getScopedI18n("metadata");
+
+  return buildPageMetadata({
+    locale,
+    path: "",
+    title: t("title"),
+    description: t("description"),
+    isHome: true,
+    imageAlt: t("imageAlt"),
+  });
+}
 
 export default async function Home({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -139,7 +163,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </div>
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-5 pt-16 pb-24 sm:px-8 lg:grid-cols-[1.2fr_1fr] lg:pt-24 lg:pb-32">
-          <Reveal className="flex flex-col items-start gap-7">
+          <div className="flex flex-col items-start gap-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-tint px-4 py-1.5 text-sm font-medium text-accent">
               <span className="relative flex size-2">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-75" />
@@ -171,7 +195,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
                 {t("hero.secondary")}
               </Link>
             </div>
-          </Reveal>
+          </div>
 
           <PhoneMockup />
         </div>

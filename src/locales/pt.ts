@@ -1,8 +1,20 @@
 export default {
   metadata: {
+    about: {
+      description:
+        "Conheça a Callo, o app brasileiro que reúne corridas, delivery de comida e serviços residenciais em uma só conta, com regras justas para motoristas e parceiros.",
+      title: "Sobre a Callo: um app para corridas, comida e serviços",
+    },
     description:
-      "Callo é um único app para pedir corridas, comida e contratar serviços do dia a dia no Brasil.",
-    title: "Callo — Corridas, comida e serviços em um só app",
+      "Peça corrida de carro ou moto, delivery de comida e contrate eletricistas e técnicos com uma só conta. Callo: o app de corridas, delivery e serviços do Brasil.",
+    imageAlt: "Callo — Corridas, comida e serviços em um só app",
+    legal: {
+      description:
+        "Termos de uso e políticas de privacidade da Callo para clientes, motoristas, restaurantes e profissionais, de acordo com a legislação brasileira e a LGPD.",
+      title: "Central jurídica: termos de uso e políticas de privacidade",
+    },
+    legalDocument: "{document} para {audience}",
+    title: "Callo — App de corridas, delivery de comida e serviços",
   },
   nav: {
     about: "Sobre",
