@@ -13,7 +13,7 @@ import {
   isLegalDocument,
   legalDocuments,
 } from "@/legal/types";
-import { isLocale, languageTags } from "@/locales/config";
+import { isLocale } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
 import { buildPageMetadata } from "@/seo/metadata";
 
@@ -94,7 +94,7 @@ export default async function LegalDocumentPage({
                 audience: t(`audiences.${audience}.name`),
               }),
               description: intro,
-              inLanguage: languageTags[locale],
+              inLanguage: locale,
               dateModified: LEGAL_UPDATED_AT,
               isPartOf: { "@id": `${SITE_URL}/#website` },
               publisher: { "@id": `${SITE_URL}/#organization` },

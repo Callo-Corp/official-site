@@ -13,7 +13,7 @@ import Logo from "@/components/brand/Logo";
 import Reveal from "@/components/motion/Reveal";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_URL } from "@/constants";
-import { isLocale, languageTags } from "@/locales/config";
+import { isLocale } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
 import { buildPageMetadata } from "@/seo/metadata";
 
@@ -109,7 +109,7 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
               url: `${SITE_URL}/${locale}/about/`,
               name: tMetadata("title"),
               description: tMetadata("description"),
-              inLanguage: languageTags[locale],
+              inLanguage: locale,
               isPartOf: { "@id": `${SITE_URL}/#website` },
               about: { "@id": `${SITE_URL}/#organization` },
             },

@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { LEGAL_UPDATED_AT, SITE_URL } from "@/constants";
 import { audiences, legalDocuments } from "@/legal/types";
-import { defaultLocale, languageTags, locales } from "@/locales/config";
+import { defaultLocale, locales } from "@/locales/config";
 
 const pages: {
   path: string;
@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         languages: {
           ...Object.fromEntries(
             locales.map((option) => [
-              languageTags[option],
+              option,
               `${SITE_URL}/${option}${page.path}/`,
             ]),
           ),

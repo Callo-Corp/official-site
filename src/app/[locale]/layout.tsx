@@ -9,7 +9,7 @@ import Header from "@/components/layout/Header";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/constants";
 import { I18nProviderClient } from "@/locales/client";
-import { isLocale, languageTags } from "@/locales/config";
+import { isLocale } from "@/locales/config";
 import {
   getScopedI18n,
   getStaticParams,
@@ -96,7 +96,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      lang={languageTags[locale]}
+      lang={locale}
       className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
@@ -118,7 +118,7 @@ export default async function LocaleLayout({
                 "@id": `${SITE_URL}/#website`,
                 name: SITE_NAME,
                 url: SITE_URL,
-                inLanguage: languageTags[locale],
+                inLanguage: locale,
                 publisher: { "@id": `${SITE_URL}/#organization` },
               },
             ],

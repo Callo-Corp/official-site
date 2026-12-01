@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 
 import { SITE_NAME } from "@/constants";
-import {
-  defaultLocale,
-  languageTags,
-  type Locale,
-  locales,
-  openGraphLocales,
-} from "@/locales/config";
+import { defaultLocale, type Locale, locales } from "@/locales/config";
 
 interface PageMetadataInput {
   locale: Locale;
@@ -42,7 +36,7 @@ export function buildPageMetadata({
       canonical: `/${locale}${path}/`,
       languages: {
         ...Object.fromEntries(
-          locales.map((option) => [languageTags[option], `/${option}${path}/`]),
+          locales.map((option) => [option, `/${option}${path}/`]),
         ),
         "x-default": `/${defaultLocale}${path}/`,
       },
@@ -50,10 +44,6 @@ export function buildPageMetadata({
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      locale: openGraphLocales[locale],
-      alternateLocale: locales
-        .filter((option) => option !== locale)
-        .map((option) => openGraphLocales[option]),
       url: `/${locale}${path}/`,
       title: fullTitle,
       description,

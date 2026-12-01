@@ -42,7 +42,7 @@ const messages = [
 export default function GlobalNotFound() {
   return (
     <html
-      lang="pt-BR"
+      lang="pt"
       className={`${geistSans.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
@@ -75,7 +75,7 @@ export default function GlobalNotFound() {
               {messages.map((message) => (
                 <div
                   key={message.locale}
-                  lang={message.locale === "pt" ? "pt-BR" : "en"}
+                  lang={message.locale}
                   className="flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface/80 p-7 backdrop-blur"
                 >
                   <span className="text-xs font-semibold tracking-widest text-accent uppercase">
