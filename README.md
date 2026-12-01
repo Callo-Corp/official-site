@@ -35,21 +35,20 @@ Optional locally; set by the deploy workflow.
 request and deploys `main` to GitHub Pages. Enable it once in **Settings →
 Pages → Source: GitHub Actions**.
 
-## Project structure
+## Google Search Console
 
-```
-src/
-  app/
-    (root)/         # Redirects / to the preferred locale
-    [locale]/       # Pages, layout and Open Graph image
-    global-not-found.tsx
-    sitemap.ts, robots.ts, manifest.ts
-  components/       # UI components by area
-  legal/            # Terms and privacy policies by account type
-  locales/          # UI translations
-  seo/              # Page metadata builder
-  constants.ts      # Site URL, contacts and legal update date
-```
+After the first deploy to the production domain:
+
+1. Open [Google Search Console](https://search.google.com/search-console) and
+   add a **Domain** property with the site's domain.
+2. Verify ownership with the DNS TXT record Google provides. If you use the
+   **URL prefix** property with the HTML tag method instead, add the token to
+   `verification.google` in `generateMetadata` of
+   `src/app/[locale]/layout.tsx`.
+3. Go to **Sitemaps** and submit `https://<domain>/sitemap.xml`.
+4. Use **URL Inspection** on `/en/` and `/pt/` and click **Request indexing**.
+5. Check **Pages** and **Enhancements** in the following days for indexing and
+   structured data errors.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
 
