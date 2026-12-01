@@ -1,14 +1,234 @@
 export default {
-  home: {
-    deploy: "Deploy Now",
-    docs: "Documentation",
-    getStarted: "To get started, edit the {file} file.",
-    help: "Looking for a starting point or more instructions? Head over to {templates} or the {learning} center.",
-    learning: "Learning",
-    templates: "Templates",
-  },
   metadata: {
-    description: "Build something great with Callo.",
-    title: "Callo",
+    description:
+      "Callo is one app to request rides, order food and hire everyday services in Brazil.",
+    title: "Callo — Rides, food and services in one app",
+  },
+  nav: {
+    about: "About",
+    close: "Close menu",
+    home: "Home",
+    language: "Language",
+    legal: "Legal",
+    menu: "Open menu",
+  },
+  footer: {
+    company: "Company",
+    legal: "Legal",
+    madeIn: "Built in Brazil",
+    rights: "© {year} Callo. All rights reserved.",
+    tagline: "Rides, food and services. One account, one app.",
+  },
+  home: {
+    hero: {
+      badge: "Launching in Brazil",
+      primary: "Discover Callo",
+      secondary: "Become a partner",
+      subtitle:
+        "Call a car, order dinner or book an electrician with the same account. Callo brings the essentials of your day into a single, simple experience.",
+      titleEnd: "in one app.",
+      titleStart: "Rides, food and services",
+    },
+    phone: {
+      food: "Food",
+      foodHint: "Restaurants near you",
+      greeting: "Where to today?",
+      ride: "Ride",
+      rideHint: "Car or motorcycle",
+      search: "Search destination",
+      services: "Services",
+      servicesHint: "Electricians, technicians",
+    },
+    products: {
+      eyebrow: "Three products",
+      food: {
+        text: "Order from local restaurants and follow your order from the kitchen to your door.",
+        title: "Food",
+      },
+      ride: {
+        text: "Request a car or motorcycle, see the estimated price up front and track your driver in real time.",
+        title: "Ride",
+      },
+      services: {
+        text: "Hire verified professionals for everyday jobs, from electrical installations to refrigerator repair.",
+        title: "Services",
+      },
+      subtitle:
+        "Each product has its own flow and its own rules, but they all share your account, your payment methods and your history.",
+      title: "Everything you request, in the same place",
+    },
+    steps: {
+      eyebrow: "How it works",
+      s1Text:
+        "Sign in once and choose what you need: a ride, a meal or a professional.",
+      s1Title: "Choose",
+      s2Text: "See the price before you confirm. Pay with card, Pix or cash.",
+      s2Title: "Confirm",
+      s3Text:
+        "Follow every step in real time and rate the experience at the end.",
+      s3Title: "Track",
+      title: "Three steps. No surprises.",
+    },
+    partners: {
+      cta: "Read the partner terms",
+      driver: {
+        text: "Drive on your own schedule, see your net earnings before accepting each trip and receive payouts directly.",
+        title: "Drivers",
+      },
+      eyebrow: "For partners",
+      fooder: {
+        text: "Reach new customers in your neighborhood and manage your orders with a clear, fair flow.",
+        title: "Restaurants",
+      },
+      servicer: {
+        text: "Get service requests near you and grow your client base with ratings that reflect your work.",
+        title: "Professionals",
+      },
+      subtitle:
+        "Callo connects people who need something with people who do it well. Partners keep their independence and get transparent tools.",
+      title: "Work with Callo",
+    },
+    safety: {
+      documents: {
+        text: "Drivers and vehicles go through document review before going online.",
+        title: "Reviewed documents",
+      },
+      eyebrow: "Safety",
+      location: {
+        text: "Key trip actions are checked against real location to prevent fraud.",
+        title: "Verified location",
+      },
+      ratings: {
+        text: "Customers and partners rate each other after every request.",
+        title: "Mutual ratings",
+      },
+      subtitle:
+        "Trust is built into the product, not added later. These are some of the protections already in place.",
+      support: {
+        text: "Cancellation reasons and incident reports reach our safety review.",
+        title: "Incident reports",
+      },
+      title: "Built to protect both sides",
+    },
+    payments: {
+      card: {
+        text: "Credit and debit cards processed by Stripe.",
+        title: "Card",
+      },
+      cash: {
+        text: "Pay the driver directly when you prefer.",
+        title: "Cash",
+      },
+      eyebrow: "Payments",
+      pix: {
+        text: "Instant payment, the Brazilian way.",
+        title: "Pix",
+      },
+      subtitle:
+        "Secure processing, transparent fees and fast payouts for partners.",
+      title: "Pay the way you prefer",
+    },
+    cta: {
+      button: "Learn about Callo",
+      subtitle:
+        "Callo is getting ready to launch across Brazil. Rides come first, with Food and Services right behind.",
+      title: "Your day, in one app.",
+    },
+  },
+  about: {
+    hero: {
+      eyebrow: "About Callo",
+      subtitle:
+        "We are building a single app where getting around, eating well and solving everyday problems take only a few taps.",
+      title: "Fewer apps. More life.",
+    },
+    story: {
+      p1: "Today, a person needs one app to call a car, another to order food and a list of contacts to find a reliable electrician. Each has its own account, its own payment and its own way of doing things.",
+      p2: "Callo was born to bring these three needs together. The customer has one account and one history. Each product keeps its own rules, so a ride is treated like a ride, a food order like a food order and a service like a service.",
+      p3: "Behind every request there are people: drivers, restaurants and professionals who deserve fair rules, clear earnings and respect. Building for both sides is the core of what we do.",
+      title: "Why we exist",
+    },
+    values: {
+      title: "What guides us",
+      v1: {
+        text: "Prices, fees and earnings are shown before anyone commits.",
+        title: "Transparency",
+      },
+      v2: {
+        text: "Document review, location checks and incident reports from day one.",
+        title: "Safety",
+      },
+      v3: {
+        text: "Partners keep their independence and see exactly what they will receive.",
+        title: "Fairness",
+      },
+      v4: {
+        text: "One account, a few taps and nothing in the way.",
+        title: "Simplicity",
+      },
+    },
+    roadmap: {
+      phase1: {
+        label: "Now",
+        text: "Cars and motorcycles, with card, Pix and cash payments.",
+        title: "Ride",
+      },
+      phase2: {
+        label: "Next",
+        text: "Local restaurants, with delivery handled by Callo drivers.",
+        title: "Food",
+      },
+      phase3: {
+        label: "Then",
+        text: "Verified professionals for home and everyday services.",
+        title: "Services",
+      },
+      subtitle:
+        "We start with rides, then expand the same account to food and services.",
+      title: "Where we are going",
+    },
+    numbers: {
+      accounts: "account for everything",
+      country: "first country: Brazil",
+      products: "products in one app",
+    },
+    cta: {
+      button: "Read our legal documents",
+      title: "Clear rules for everyone",
+    },
+  },
+  legal: {
+    audiences: {
+      customer: {
+        description: "For people who request rides, food and services.",
+        name: "Customers",
+      },
+      driver: {
+        description: "For drivers who provide rides and deliveries.",
+        name: "Drivers",
+      },
+      fooder: {
+        description: "For restaurants and food partners.",
+        name: "Restaurants",
+      },
+      servicer: {
+        description: "For professionals who provide services.",
+        name: "Professionals",
+      },
+    },
+    back: "All legal documents",
+    contents: "Contents",
+    documents: {
+      privacy: "Privacy Policy",
+      terms: "Terms of Use and Liability",
+    },
+    hub: {
+      eyebrow: "Legal",
+      subtitle:
+        "Each type of account has its own terms and privacy policy. Choose yours below.",
+      title: "Legal center",
+    },
+    otherDocuments: "Other documents",
+    updated: "Last updated: {date}",
   },
 } as const;

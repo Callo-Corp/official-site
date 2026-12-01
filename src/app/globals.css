@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-background: #0e1116;
+  --color-surface: #171b22;
+  --color-line: #262c36;
+  --color-text: #f4f6fa;
+  --color-muted: #8b93a3;
+  --color-accent: #ffb020;
+  --color-accent-tint: #3a2c0f;
+  --color-on-accent: #1a1200;
+  --color-ride: #2e5bff;
+  --color-ride-tint: #18234a;
+  --color-food: #f2542d;
+  --color-food-tint: #3d1c13;
+  --color-services: #0fa37f;
+  --color-services-tint: #0f3229;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-bricolage);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+button,
+a,
+select,
+input[type="checkbox"],
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
