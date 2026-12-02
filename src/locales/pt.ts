@@ -24,6 +24,11 @@ export default {
     legal: "Jurídico",
     menu: "Abrir menu",
   },
+  notFound: {
+    action: "Voltar ao início",
+    text: "O link pode estar quebrado ou a página foi removida.",
+    title: "Página não encontrada",
+  },
   footer: {
     company: "Empresa",
     legal: "Jurídico",

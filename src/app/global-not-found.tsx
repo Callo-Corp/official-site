@@ -1,11 +1,10 @@
 import "./globals.css";
 
-import { LuArrowRight } from "react-icons/lu";
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Geist } from "next/font/google";
-import Link from "next/link";
 
 import Logo from "@/components/brand/Logo";
+import NotFoundMessage from "@/components/locale/NotFoundMessage";
 import { SITE_NAME } from "@/constants";
 
 const geistSans = Geist({
@@ -24,25 +23,10 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const messages = [
-  {
-    locale: "pt",
-    title: "Página não encontrada",
-    text: "O link pode estar quebrado ou a página foi removida.",
-    action: "Voltar ao início",
-  },
-  {
-    locale: "en",
-    title: "Page not found",
-    text: "The link may be broken or the page may have been removed.",
-    action: "Back to home",
-  },
-];
-
 export default function GlobalNotFound() {
   return (
     <html
-      lang="pt"
+      lang="en"
       className={`${geistSans.variable} ${bricolage.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
@@ -71,30 +55,7 @@ export default function GlobalNotFound() {
               </span>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
-              {messages.map((message) => (
-                <div
-                  key={message.locale}
-                  lang={message.locale}
-                  className="flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface/80 p-7 backdrop-blur"
-                >
-                  <span className="text-xs font-semibold tracking-widest text-accent uppercase">
-                    {message.locale}
-                  </span>
-                  <h2 className="font-display text-3xl font-bold tracking-tight">
-                    {message.title}
-                  </h2>
-                  <p className="leading-7 text-muted">{message.text}</p>
-                  <Link
-                    href={`/${message.locale}/`}
-                    className="group mt-2 inline-flex h-12 items-center gap-2 rounded-[18px] bg-accent px-6 font-semibold text-on-accent transition-transform hover:-translate-y-0.5"
-                  >
-                    {message.action}
-                    <LuArrowRight className="size-5 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              ))}
-            </div>
+            <NotFoundMessage />
           </main>
         </div>
       </body>

@@ -24,6 +24,11 @@ export default {
     legal: "Legal",
     menu: "Open menu",
   },
+  notFound: {
+    action: "Back to home",
+    text: "The link may be broken or the page may have been removed.",
+    title: "Page not found",
+  },
   footer: {
     company: "Company",
     legal: "Legal",
