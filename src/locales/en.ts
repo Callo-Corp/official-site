@@ -2,11 +2,11 @@ export default {
   metadata: {
     about: {
       description:
-        "Meet Callo, the Brazilian app that brings rides, food delivery and home services together in one account, with fair rules for drivers and partners.",
+        "Meet Callo, the Brazilian app that brings rides, food delivery and services together in one account, with fair rules for drivers and partners.",
       title: "About Callo: one app for rides, food and services",
     },
     description:
-      "Request a ride, order food and hire electricians or technicians with one account. Callo is the all-in-one app for rides, delivery and services in Brazil.",
+      "Request a ride, order food and hire services like plumbing, electrical work, car repair and much more with one account. Callo is the all-in-one app for rides, delivery and services in Brazil.",
     imageAlt: "Callo — Rides, food and services in one app",
     legal: {
       description:
@@ -38,7 +38,7 @@ export default {
       primary: "Discover Callo",
       secondary: "Become a partner",
       subtitle:
-        "Call a car, order dinner or book an electrician with the same account. Callo brings the essentials of your day into a single, simple experience.",
+        "Call a car, order dinner or book a professional with the same account. Callo brings the essentials of your day into a single, simple experience.",
       titleEnd: "in one app.",
       titleStart: "Rides, food and services",
     },
@@ -50,7 +50,7 @@ export default {
       rideHint: "Car or motorcycle",
       search: "Search destination",
       services: "Services",
-      servicesHint: "Electricians, technicians",
+      servicesHint: "Plumber, electrician and more",
     },
     products: {
       eyebrow: "Three products",
@@ -144,7 +144,7 @@ export default {
     cta: {
       button: "Learn about Callo",
       subtitle:
-        "Callo is getting ready to launch across Brazil. Rides come first, with Food and Services right behind.",
+        "Callo is getting ready to launch across Brazil. Rides come first, with Services and Food right behind.",
       title: "You call. The job gets done.",
     },
   },
@@ -188,16 +188,16 @@ export default {
       },
       phase2: {
         label: "Next",
-        text: "Local restaurants, with delivery handled by Callo drivers.",
-        title: "Food",
+        text: "Services like plumbing, electrical work, car repair and much more, with verified professionals.",
+        title: "Services",
       },
       phase3: {
         label: "Then",
-        text: "Verified professionals for home and everyday services.",
-        title: "Services",
+        text: "Local restaurants, with delivery handled by Callo drivers.",
+        title: "Food",
       },
       subtitle:
-        "We start with rides, then expand the same account to food and services.",
+        "We start with rides, then expand the same account to services and food.",
       title: "Where we are going",
     },
     numbers: {

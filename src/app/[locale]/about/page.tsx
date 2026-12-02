@@ -85,15 +85,15 @@ export default async function About({ params }: PageProps<"/[locale]/about">) {
       label: t("roadmap.phase2.label"),
       title: t("roadmap.phase2.title"),
       text: t("roadmap.phase2.text"),
-      dotClassName: "bg-food",
-      labelClassName: "bg-food-tint text-food",
+      dotClassName: "bg-services",
+      labelClassName: "bg-services-tint text-services",
     },
     {
       label: t("roadmap.phase3.label"),
       title: t("roadmap.phase3.title"),
       text: t("roadmap.phase3.text"),
-      dotClassName: "bg-services",
-      labelClassName: "bg-services-tint text-services",
+      dotClassName: "bg-food",
+      labelClassName: "bg-food-tint text-food",
     },
   ];
 

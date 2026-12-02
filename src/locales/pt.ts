@@ -2,11 +2,11 @@ export default {
   metadata: {
     about: {
       description:
-        "Conheça a Callo, o app brasileiro que reúne corridas, delivery de comida e serviços residenciais em uma só conta, com regras justas para motoristas e parceiros.",
+        "Conheça a Callo, o app brasileiro que reúne corridas, delivery de comida e serviços em uma só conta, com regras justas para motoristas e parceiros.",
       title: "Sobre a Callo: um app para corridas, comida e serviços",
     },
     description:
-      "Peça corrida de carro ou moto, delivery de comida e contrate eletricistas e técnicos com uma só conta. Callo: o app de corridas, delivery e serviços do Brasil.",
+      "Peça corrida de carro ou moto, delivery de comida e contrate serviços como encanador, eletricista, mecânico e muito mais com uma só conta. Callo: o app de corridas, delivery e serviços do Brasil.",
     imageAlt: "Callo — Corridas, comida e serviços em um só app",
     legal: {
       description:
@@ -38,7 +38,7 @@ export default {
       primary: "Conheça a Callo",
       secondary: "Seja parceiro",
       subtitle:
-        "Chame um carro, peça o jantar ou contrate um eletricista com a mesma conta. A Callo reúne o essencial do seu dia em uma experiência única e simples.",
+        "Chame um carro, peça o jantar ou contrate um profissional com a mesma conta. A Callo reúne o essencial do seu dia em uma experiência única e simples.",
       titleEnd: "em um só app.",
       titleStart: "Corridas, comida e serviços",
     },
@@ -50,7 +50,7 @@ export default {
       rideHint: "Carro ou moto",
       search: "Buscar destino",
       services: "Serviços",
-      servicesHint: "Eletricistas, técnicos",
+      servicesHint: "Encanador, eletricista e mais",
     },
     products: {
       eyebrow: "Três produtos",
@@ -145,7 +145,7 @@ export default {
     cta: {
       button: "Conheça a Callo",
       subtitle:
-        "A Callo está se preparando para chegar a todo o Brasil. As corridas vêm primeiro, com Comida e Serviços logo em seguida.",
+        "A Callo está se preparando para chegar a todo o Brasil. As corridas vêm primeiro, com Serviços e Comida logo em seguida.",
       title: "Você chama. O trabalho acontece.",
     },
   },
@@ -189,16 +189,16 @@ export default {
       },
       phase2: {
         label: "Em seguida",
-        text: "Restaurantes locais, com entregas feitas por motoristas da Callo.",
-        title: "Comida",
+        text: "Serviços como encanador, eletricista, mecânico e muito mais, com profissionais verificados.",
+        title: "Serviços",
       },
       phase3: {
         label: "Depois",
-        text: "Profissionais verificados para serviços residenciais e do dia a dia.",
-        title: "Serviços",
+        text: "Restaurantes locais, com entregas feitas por motoristas da Callo.",
+        title: "Comida",
       },
       subtitle:
-        "Começamos pelas corridas e depois levamos a mesma conta para comida e serviços.",
+        "Começamos pelas corridas e depois levamos a mesma conta para serviços e comida.",
       title: "Para onde vamos",
     },
     numbers: {
