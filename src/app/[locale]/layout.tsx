@@ -4,8 +4,6 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 
-import Footer from "@/components/layout/Footer";
-import Header from "@/components/layout/Header";
 import JsonLd from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/constants";
 import { I18nProviderClient } from "@/locales/client";
@@ -124,11 +122,7 @@ export default async function LocaleLayout({
             ],
           }}
         />
-        <I18nProviderClient locale={locale}>
-          <Header locale={locale} />
-          <main className="flex flex-1 flex-col">{children}</main>
-          <Footer locale={locale} />
-        </I18nProviderClient>
+        <I18nProviderClient locale={locale}>{children}</I18nProviderClient>
       </body>
     </html>
   );

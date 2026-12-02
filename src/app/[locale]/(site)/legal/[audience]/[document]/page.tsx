@@ -1,8 +1,10 @@
-import { LuArrowUpRight, LuChevronLeft } from "react-icons/lu";
+import { LuChevronLeft } from "react-icons/lu";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import LegalDocumentHeader from "@/components/legal/LegalDocumentHeader";
+import LegalDocumentSections from "@/components/legal/LegalDocumentSections";
 import JsonLd from "@/components/seo/JsonLd";
 import { LEGAL_UPDATED_AT, SITE_URL } from "@/constants";
 import { audienceStyles } from "@/legal/audienceStyles";
@@ -71,11 +73,6 @@ export default async function LegalDocumentPage({
   const tNav = await getScopedI18n("nav");
   const tMetadata = await getScopedI18n("metadata");
   const { intro, sections } = getLegalDocument(locale, document, audience);
-  const styles = audienceStyles[audience];
-  const updatedAt = new Intl.DateTimeFormat(locale, {
-    dateStyle: "long",
-    timeZone: "UTC",
-  }).format(new Date(LEGAL_UPDATED_AT));
 
   const pageUrl = `${SITE_URL}/${locale}/legal/${audience}/${document}/`;
 
@@ -149,22 +146,13 @@ export default async function LegalDocumentPage({
         ))}
       </nav>
 
-      <header className="mt-8 flex flex-col gap-5 border-b border-line pb-10">
-        <span
-          className={`text-sm font-semibold tracking-widest uppercase ${styles.text}`}
-        >
-          {t(`audiences.${audience}.name`)}
-        </span>
-        <h1 className="font-display text-4xl font-extrabold tracking-tight text-balance sm:text-6xl">
-          {t(`documents.${document}`)}
-        </h1>
-        <p className="text-sm text-muted">
-          <time dateTime={LEGAL_UPDATED_AT}>
-            {t("updated", { date: updatedAt })}
-          </time>
-        </p>
-        <p className="max-w-3xl text-lg leading-8 text-text/85">{intro}</p>
-      </header>
+      <div className="mt-8">
+        <LegalDocumentHeader
+          locale={locale}
+          audience={audience}
+          document={document}
+        />
+      </div>
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[16rem_1fr]">
         <aside className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto">
@@ -205,47 +193,11 @@ export default async function LegalDocumentPage({
         </aside>
 
         <article className="flex max-w-3xl flex-col gap-12">
-          {sections.map((section, index) => (
-            <section
-              key={section.heading}
-              id={`section-${index + 1}`}
-              className="scroll-mt-24"
-            >
-              <h2 className="flex items-baseline gap-3 font-display text-2xl font-bold tracking-tight">
-                <span className={`text-base ${styles.text}`}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                {section.heading}
-              </h2>
-              <div className="mt-4 flex flex-col gap-4 leading-8 text-text/80">
-                {section.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
-              </div>
-              {section.references && (
-                <div className="mt-5 rounded-2xl border border-line bg-surface p-5">
-                  <h3 className="text-xs font-semibold tracking-widest text-muted uppercase">
-                    {t("references")}
-                  </h3>
-                  <ul className="mt-3 flex flex-col gap-2">
-                    {section.references.map((reference) => (
-                      <li key={reference.href}>
-                        <Link
-                          href={reference.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
-                        >
-                          {reference.label}
-                          <LuArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </section>
-          ))}
+          <LegalDocumentSections
+            locale={locale}
+            audience={audience}
+            document={document}
+          />
 
           <div className="rounded-3xl border border-line bg-surface p-7">
             <h2 className="text-xs font-semibold tracking-widest text-muted uppercase">
