@@ -144,7 +144,7 @@ export default {
         {
           heading: "Requirements for restaurants",
           paragraphs: [
-            "You must operate a regular business (CNPJ or MEI) and hold all licenses, permits and sanitary authorizations required to prepare and sell food where you operate.",
+            "You may operate with a CPF or CNPJ and must hold all licenses, permits and sanitary authorizations required to prepare and sell food where you operate.",
           ],
         },
         {
@@ -339,7 +339,7 @@ export default {
         {
           heading: "Data specific to restaurants",
           paragraphs: [
-            "Business: CNPJ, trade name, address, opening hours, menu and prices, and data of the legal representative.",
+            "Establishment: CPF or CNPJ, establishment name, address, opening hours, menu and prices, and data of the person responsible.",
             "Payouts: identity and bank data are collected by Stripe Connect. Callo receives the verification status and payout information.",
             "Activity: orders, ratings and reports.",
           ],

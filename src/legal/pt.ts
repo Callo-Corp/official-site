@@ -144,7 +144,7 @@ export default {
         {
           heading: "Requisitos para restaurantes",
           paragraphs: [
-            "Você deve operar um negócio regular (CNPJ ou MEI) e ter todas as licenças, alvarás e autorizações sanitárias exigidas para preparar e vender alimentos onde atua.",
+            "Você pode atuar com CPF ou CNPJ e deve ter todas as licenças, alvarás e autorizações sanitárias exigidas para preparar e vender alimentos onde atua.",
           ],
         },
         {
@@ -339,7 +339,7 @@ export default {
         {
           heading: "Dados específicos de restaurantes",
           paragraphs: [
-            "Empresa: CNPJ, nome fantasia, endereço, horário de funcionamento, cardápio e preços, e dados do representante legal.",
+            "Estabelecimento: CPF ou CNPJ, nome do estabelecimento, endereço, horário de funcionamento, cardápio e preços, e dados do responsável.",
             "Repasses: dados de identidade e bancários são coletados pela Stripe Connect. A Callo recebe o status da verificação e as informações dos repasses.",
             "Atividade: pedidos, avaliações e relatos.",
           ],
