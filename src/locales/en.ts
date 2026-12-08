@@ -57,6 +57,25 @@ export default {
       services: "Services",
       servicesHint: "Plumber, electrician and more",
     },
+    videos: {
+      customer: {
+        label: "Watch the video for customers",
+        text: "Choose a car or motorcycle, pay with Pix, card or cash and follow your driver live to your destination.",
+        title: "For riders",
+      },
+      driver: {
+        label: "Watch the video for drivers",
+        text: "See what you earn on every offer, go online whenever you want and complete your sign-up in the app.",
+        title: "For drivers",
+      },
+      eyebrow: "Videos",
+      overview: {
+        label: "Watch the Callo tour",
+      },
+      subtitle:
+        "A full tour of the platform and two short videos: one for people who ride and one for people who drive.",
+      title: "See Callo in action",
+    },
     products: {
       eyebrow: "Three products",
       food: {

@@ -57,6 +57,25 @@ export default {
       services: "Serviços",
       servicesHint: "Encanador, eletricista e mais",
     },
+    videos: {
+      customer: {
+        label: "Assistir ao vídeo para clientes",
+        text: "Escolha carro ou moto, pague com Pix, cartão ou dinheiro e acompanhe o motorista ao vivo até o destino.",
+        title: "Para quem pede",
+      },
+      driver: {
+        label: "Assistir ao vídeo para motoristas",
+        text: "Veja quanto vai receber em cada oferta, fique online quando quiser e faça todo o cadastro pelo app.",
+        title: "Para quem dirige",
+      },
+      eyebrow: "Vídeos",
+      overview: {
+        label: "Assistir ao tour pela Callo",
+      },
+      subtitle:
+        "Um tour completo pela plataforma e dois vídeos curtos: um para quem pede e outro para quem dirige.",
+      title: "Veja a Callo em ação",
+    },
     products: {
       eyebrow: "Três produtos",
       food: {

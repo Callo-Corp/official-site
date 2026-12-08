@@ -8,6 +8,7 @@ import {
   LuMapPin,
   LuMessageSquareWarning,
   LuStar,
+  LuUserRound,
   LuUtensils,
   LuWrench,
 } from "react-icons/lu";
@@ -16,7 +17,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import PhoneMockup from "@/components/home/PhoneMockup";
+import VideoPlayer from "@/components/home/VideoPlayer";
 import Reveal from "@/components/motion/Reveal";
+import { BASE_PATH } from "@/constants";
 import { isLocale } from "@/locales/config";
 import { getScopedI18n, setStaticParamsLocale } from "@/locales/server";
 import { buildPageMetadata } from "@/seo/metadata";
@@ -75,6 +78,25 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       text: t("products.services.text"),
       iconClassName: "bg-services-tint text-services",
       glowClassName: "bg-services",
+    },
+  ];
+
+  const ads = [
+    {
+      icon: LuUserRound,
+      name: "customer",
+      title: t("videos.customer.title"),
+      text: t("videos.customer.text"),
+      label: t("videos.customer.label"),
+      iconClassName: "bg-ride-tint text-ride",
+    },
+    {
+      icon: LuCar,
+      name: "driver",
+      title: t("videos.driver.title"),
+      text: t("videos.driver.text"),
+      label: t("videos.driver.label"),
+      iconClassName: "bg-services-tint text-services",
     },
   ];
 
@@ -198,6 +220,69 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
           </div>
 
           <PhoneMockup />
+        </div>
+      </section>
+
+      <section id="videos" className="scroll-mt-20 overflow-hidden pb-24">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
+            <span className="text-sm font-semibold tracking-widest text-accent uppercase">
+              {t("videos.eyebrow")}
+            </span>
+            <h2 className="font-display text-4xl font-bold tracking-tight text-balance sm:text-5xl">
+              {t("videos.title")}
+            </h2>
+            <p className="text-lg leading-8 text-muted">
+              {t("videos.subtitle")}
+            </p>
+          </Reveal>
+
+          <Reveal className="relative mt-14">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-[3rem] bg-gradient-to-r from-ride/25 via-food/20 to-services/25 blur-3xl"
+            />
+            <VideoPlayer
+              src={`${BASE_PATH}/videos/callo-overview-desktop-${locale}.mp4`}
+              poster={`${BASE_PATH}/videos/callo-overview-desktop-${locale}.webp`}
+              label={t("videos.overview.label")}
+              className="hidden aspect-video md:block"
+            />
+            <VideoPlayer
+              src={`${BASE_PATH}/videos/callo-overview-mobile-${locale}.mp4`}
+              poster={`${BASE_PATH}/videos/callo-overview-mobile-${locale}.webp`}
+              label={t("videos.overview.label")}
+              className="mx-auto aspect-[9/16] max-w-sm md:hidden"
+            />
+          </Reveal>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {ads.map((ad, index) => (
+              <Reveal key={ad.name} delay={index * 0.1}>
+                <article className="flex h-full flex-col gap-8 rounded-3xl border border-line bg-surface p-6 sm:p-8">
+                  <div className="flex items-start gap-4">
+                    <span
+                      className={`flex size-12 shrink-0 items-center justify-center rounded-2xl ${ad.iconClassName}`}
+                    >
+                      <ad.icon className="size-6" />
+                    </span>
+                    <div className="flex flex-col gap-2">
+                      <h3 className="font-display text-2xl font-bold">
+                        {ad.title}
+                      </h3>
+                      <p className="leading-7 text-muted">{ad.text}</p>
+                    </div>
+                  </div>
+                  <VideoPlayer
+                    src={`${BASE_PATH}/videos/callo-${ad.name}-${locale}.mp4`}
+                    poster={`${BASE_PATH}/videos/callo-${ad.name}-${locale}.webp`}
+                    label={ad.label}
+                    className="mx-auto aspect-[9/16] w-full max-w-xs"
+                  />
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
